@@ -4,24 +4,35 @@
 // 创建于2025.11.2
 
 /** 判定区域状态 **/
-/* 返回值有如下二种
+/*
+ * 返回值：
  * REGION_CN        中国区
  * REGION_GLOBAL    国际区
  */
 
-// 定义面向中国大陆和海外的域名
-define('KRATOS_CHINA_HOST', 'blog.kzmxj.com');
-define('KRATOS_GLOBAL_HOST', 'blog.moeworld.tech');
+// 定义域名与区域的对应关系
+$kratos_host_regions = [
+    // 中国区域
+    'blog.kzmxj.com'       => 'REGION_CN',
+    'www.kzmxj.com'        => 'REGION_CN',
+    'kzmxj.com'            => 'REGION_CN',
 
+    // 国际区域
+    'blog.moeworld.tech'   => 'REGION_GLOBAL',
+    'www.moeworld.top'     => 'REGION_GLOBAL',
+    'moeworld.top'         => 'REGION_GLOBAL',
+];
 
-// 多数情况下应当使用常量判断区域，并留出兜底行为，以防止在单域名站点出现问题
-if (isset($_SERVER['HTTP_HOST']) && $_SERVER['HTTP_HOST']==KRATOS_CHINA_HOST) {
-    define('KRATOS_SITE_REGION','REGION_CN');
-}
-else
-{
-    define('KRATOS_SITE_REGION','REGION_GLOBAL');
-}
+// 获取并规范化当前访问域名
+$kratos_host = strtolower(trim($_SERVER['HTTP_HOST'] ?? ''));
+$kratos_host = preg_replace('/:\d+$/', '', $kratos_host);
+$kratos_host = rtrim($kratos_host, '.');
+
+// 判断所属区域，未知域名默认归入国际区
+define(
+    'KRATOS_SITE_REGION',
+    $kratos_host_regions[$kratos_host] ?? 'REGION_GLOBAL'
+);
 
 /** 根据区域显示文章列表 **/
 //  area-cn                 代表    “区域：中国大陆”    （海外不可见）
