@@ -244,53 +244,73 @@ function kratos_custom_robots_txt_by_domain( $output, $public )
 
 add_filter( 'robots_txt', 'kratos_custom_robots_txt_by_domain', 10, 2 );
 
+
 /**
  * 限制域名只能访问到对应区域的文章
- * 单篇访问时按域名 + 标签做强制访问控制
+ * 单篇访问时按区域 + 标签做强制访问控制
  */
 function kratos_restrict_single_post_by_tag() {
     if ( ! is_singular( 'post' ) ) {
         return;
     }
 
-    // 当前访问域名（去端口）
-    $host = strtolower($_SERVER['HTTP_HOST'] ?? '');
-    $host = preg_replace('/:\d+$/', '', $host);
+    // 获取当前站点区域
+    $region = defined('KRATOS_SITE_REGION')
+        ? KRATOS_SITE_REGION
+        : 'REGION_GLOBAL';
 
-    // 域名 → 允许的标签
+    // 区域 → 允许的标签
     $rules = [
-        KRATOS_CHINA_HOST  => ['area-cn', 'area-global'],
-        KRATOS_GLOBAL_HOST => ['area-international', 'area-global'],
+        'REGION_CN'     => ['area-cn', 'area-global'],
+        'REGION_GLOBAL' => ['area-international', 'area-global'],
     ];
 
-    // 未配置规则的域名：不限制
-    if ( empty( $rules[$host] ) ) {
+    // 未配置区域：不限制
+    if ( ! isset( $rules[$region] ) ) {
         return;
     }
 
     // 获取文章标签
-    $post_tags = wp_get_post_tags( get_the_ID(), ['fields' => 'slugs'] );
+    $post_tags = wp_get_post_tags(
+        get_the_ID(),
+        ['fields' => 'slugs']
+    );
 
-    // 检查标签区域
-    $allowed_tags = $rules[$host];
-    $intersect = array_intersect( $post_tags, $allowed_tags );
-
-    /**
-     * ✅ 特例：国际域名 + 无国别标签 → 直接放行
-     */
-    if ( $host === KRATOS_GLOBAL_HOST && empty( $intersect ) ) {
+    if ( is_wp_error( $post_tags ) ) {
         return;
     }
 
-    // 存在国别标签的情况
-    // 若文章不存在允许集合中，则返回 404/451
+    // 检查标签区域
+    $allowed_tags = $rules[$region];
+    $intersect = array_intersect( $post_tags, $allowed_tags );
+
+    /**
+     * 特例：国际区域 + 没有区域专属标签 → 直接放行
+     *
+     * 注意：area-cn 和 area-international 是区域专属标签，
+     * area-global 是两个区域共享的标签。
+     */
+    if ( $region === 'REGION_GLOBAL' ) {
+        $regional_tags = ['area-cn', 'area-international'];
+        $has_regional_tag = ! empty(
+            array_intersect( $post_tags, $regional_tags )
+        );
+
+        if ( ! $has_regional_tag ) {
+            return;
+        }
+    }
+
+    // 不存在允许访问的标签，返回 451
     if ( empty( $intersect ) ) {
         status_header(451);
         nocache_headers();
+
         include get_query_template( '451' );
         exit;
     }
 }
+
 add_action( 'template_redirect', 'kratos_restrict_single_post_by_tag', 1 );
 
 
