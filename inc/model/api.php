@@ -14,6 +14,7 @@ $r18 = false;
 
 $allowed_domains = array(
     'blog.moeworld.tech',
+    'www.moeworld.top',
     'blog.kzmxj.com'
 );
 
