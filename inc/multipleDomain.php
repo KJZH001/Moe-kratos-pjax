@@ -153,7 +153,7 @@ function kratos_custom_robots_txt_by_domain( $output, $public )
     Disallow: /wp-include/
     Disallow: /?s=
     Allow: /wp-admin/admin-ajax.php
-    Sitemap: https://blog.moeworld.tech/sitemap.xml
+    Sitemap: https://www.moeworld.top/sitemap.xml
     */
 
     // 默认规则（适用于没有匹配域名的情况）
@@ -231,7 +231,7 @@ function kratos_custom_robots_txt_by_domain( $output, $public )
         $rules .= "Disallow: /wp-include/\n";
         $rules .= "Disallow: /?s=\n";
         $rules .= "Allow: /wp-admin/admin-ajax.php\n";
-        $rules .= "Sitemap: https://blog.moeworld.tech/sitemap.xml\n";
+        $rules .= "Sitemap: https://www.moeworld.top/sitemap.xml\n";
         $rules .= "# Generate by moe-kratos-pjax";
 
         return $rules;

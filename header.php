@@ -78,9 +78,9 @@
                                             <?php 
                                             if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) )
                                             {   ?>
-                                                <a href="https://blog.moeworld.tech" aria-current="page"><i class="fa fa-home"></i> 首页</a>
+                                                <a href="https://www.moeworld.top" aria-current="page"><i class="fa fa-home"></i> 首页</a>
                                                 <ul class="sub-menu">
-                                                    <li><a href="https://blog.moeworld.tech"> 国际站</a></li>
+                                                    <li><a href="https://www.moeworld.top"> 国际站</a></li>
                                                     <li><a href="https://blog.kzmxj.com" target="_blank"> 中国站</a></li>
                                                     <li><a href="https://project.moeworld.tech" target="_blank"> 空梦Project</a></li>
                                                 </ul>
@@ -152,7 +152,7 @@
                                                 <?php if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) ){ ?><li><a href="https://tiebasign.moeworld.top/" target="_blank">云签到</a></li><?php } ?>
                                                 <li><a href="https://mikutap.moeworld.top/" target="_blank">Mikutap</a></li>
                                                 <?php if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) ){ ?><li><a href="https://outlook.com/?realm=moeworld.top" target="_blank">域名邮箱</a></li><?php } ?>
-                                                <?php if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) ){ ?><li><a href="https://blog.moeworld.tech/mirror.php" target="_blank">真&nbsp;·&nbsp;镜像站</a></li><?php } ?>
+                                                <?php if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) ){ ?><li><a href="https://www.moeworld.top/mirror.php" target="_blank">真&nbsp;·&nbsp;镜像站</a></li><?php } ?>
                                                 <li><a href="https://<?php echo $_SERVER['HTTP_HOST'];?>/fortuneupup：测测今天的运势吧/" target="_blank">
                                                     幸运抽签</a></li>
                                                 <li><a href="https://afdian.com/a/kjzh001" target="_blank" rel="nofollow">
@@ -171,11 +171,11 @@
                                                 </li>
                                                 <li><a href="https://foreverblog.cn/go.html" target="_blank">虫洞</a></li>
                                                 <li><a href="https://bf.zzxworld.com/s/1353" target="_blank">BlogFinder</a></li>
-                                                <!-- <?php if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) ){ ?><li><a href="https://blog.moeworld.tech/friendshiplink/" target="_blank">友情链接</a></li><?php } ?> -->
+                                                <!-- <?php if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) ){ ?><li><a href="https://www.moeworld.top/friendshiplink/" target="_blank">友情链接</a></li><?php } ?> -->
                                                 <li><a href="https://<?php echo $_SERVER['HTTP_HOST'];?>/friendshiplink/">友情链接</a></li>
                                             </ul>
                                         </li>
-                                        <?php if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) ){ ?><li><a href="https://blog.moeworld.tech/guestbook/"><i class="fa fa-pencil"></i> 留言</a></li><?php } ?>
+                                        <?php if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) ){ ?><li><a href="https://www.moeworld.top/guestbook/"><i class="fa fa-pencil"></i> 留言</a></li><?php } ?>
 
                                         <?php if ( !( defined('KRATOS_SITE_REGION') && KRATOS_SITE_REGION === 'REGION_CN' ) ){ ?>
                                         <li>
@@ -183,7 +183,7 @@
                                             <ul class="sub-menu">    
                                                 <li><a href="https://<?php echo $_SERVER['HTTP_HOST'];?>/feed/" target="_blank">原生RSS</a></li>
                                                 <li><a href="https://rss.moeworld.tech/" target="_blank">RSSHub</a></li>
-                                                <li><a href="https://blog.moeworld.tech/article_json.php" 
+                                                <li><a href="https://www.moeworld.top/article_json.php" 
                                                         target="_blank">Json API</a></li>
                                                 <li><a href="https://mp.weixin.qq.com/s/1LTNOCJYxeZnwMjiG2JlaA" target="_blank">微信公众号</a></li>
                                                 <li><a href="http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=tkyHXGo3TtbM8NPi6ti6LR3_Ufv8MtKO&authKey=2nCz6u1d%2Be%2FvumpuFryDAAn5Jf98cyqpdKh%2BXXxbO18p6T5jjH%2FjvbZixEAaIVFu&noverify=0&group_code=923991620" 
