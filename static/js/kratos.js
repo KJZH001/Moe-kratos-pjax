@@ -457,6 +457,10 @@ window.onload = function() {
     if (!debugConsole) {
         console.clear();
     }
+    else
+    {
+        console.log('[Kratos]检测到moe-console-debug为启用状态，取消清除控制台log');
+    }
 
     console.log('项目托管:https://github.com/KJZH001/Moe-kratos-pjax');
     console.log('%cwww.moeworld.top', 'font-size:2em');
