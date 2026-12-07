@@ -1,6 +1,6 @@
 <?php
 
-define('KRATOS_VERSION','0.6.4');
+define('KRATOS_VERSION','0.6.5');
 
 require_once(get_template_directory().'/inc/core.php');
 require_once(get_template_directory().'/inc/multipleDomain.php');
