@@ -397,7 +397,7 @@ function user_agent_show(){
         $bcode = 'msedge12';
     }elseif(preg_match('#Chrome/([a-zA-Z0-9.]+)#i',$useragent,$matches)){
         $btitle = 'Google Chrome';
-        $bcode = 'chrome';
+        $bcode = 'chrome-2022-24';
     }elseif(preg_match('/Safari/i',$useragent)&&!preg_match('/Nokia/i',$useragent)){
         $btitle = 'Safari';
         $bcode = 'safari';
