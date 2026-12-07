@@ -82,7 +82,7 @@ function user_agent_show(){
         }
     }elseif(preg_match('/Linux/i',$useragent)){
         $title = 'Linux';
-        $code = 'unix';
+        $code = 'linux-platform';
     }elseif(preg_match('/Mac/i',$useragent)||preg_match('/Darwin/i',$useragent)){
         $title = 'Mac';
         if(preg_match('/Mac OS X/i',$useragent)||preg_match('/Mac OSX/i',$useragent)){
