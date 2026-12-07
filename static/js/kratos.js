@@ -447,7 +447,7 @@ if (xb.copy) {
 // console
 window.onload = function() {
     var now = new Date().getTime();
-    var page_load_time = now - performance.timing.navigationStart;
+    // var page_load_time = now - performance.timing.navigationStart;
 
     // URL 参数开启控制台调试模式
     var debugConsole = new URLSearchParams(window.location.search)
