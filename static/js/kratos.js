@@ -426,17 +426,43 @@ function createtime(){
     document.getElementById('span_dt_dt').innerHTML = dnum+'天'+hnum+'小时'+mnum+'分'+snum+'秒';
 }
 setInterval('createtime()',250);
-//copy
-if(xb.copy) document.body.oncopy=function(){alert('已复制所选内容。请务必遵守本站条约！');}
-//console
-window.onload = function(){
+// copy
+if (xb.copy) {
+    document.body.oncopy = function() {
+        // 豁免友情连接页面的复制提示
+        var isExemptPage =
+            window.location.hostname === 'www.moeworld.top' &&
+            window.location.pathname.replace(/\/+$/, '') === '/friendshiplink';
+
+        if (!isExemptPage) {
+            alert('已复制所选内容。请务必遵守本站条约！');
+        }
+        else
+        {
+            console.log('当前页面被复制提示豁免，取消弹出alert');
+        }
+    };
+}
+
+// console
+window.onload = function() {
     var now = new Date().getTime();
-    var page_load_time = now-performance.timing.navigationStart;
-    console.clear();
+    var page_load_time = now - performance.timing.navigationStart;
+
+    // URL 参数开启控制台调试模式
+    var debugConsole = new URLSearchParams(window.location.search)
+        .get('moe-console-debug') === 'true';
+
+    // 非调试模式下清空控制台
+    if (!debugConsole) {
+        console.clear();
+    }
+
     console.log('项目托管:https://github.com/KJZH001/Moe-kratos-pjax');
-    console.log('%cwww.moeworld.top','font-size:2em');
+    console.log('%cwww.moeworld.top', 'font-size:2em');
     console.log('THEME KRATOS MADE BY VTROIS MODIFIED BY MOEDOG & XiaoKong');
-    console.log('%c页面加载完毕消耗了'+Math.round(performance.now()*100)/100+'ms','background:#fff;color:#333;text-shadow:0 0 2px #eee,0 0 3px #eee,0 0 3px #eee,0 0 2px #eee,0 0 3px #eee;');
+    console.log('%c页面加载完毕消耗了' + Math.round(performance.now() * 100) / 100 + 'ms',
+        'background:#fff;color:#333;text-shadow:0 0 2px #eee,0 0 3px #eee,0 0 3px #eee,0 0 2px #eee,0 0 3px #eee;');
 };
 
 
