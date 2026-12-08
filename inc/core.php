@@ -769,9 +769,9 @@ function moe_reduce_motion_requested(): bool {
         $ua
     );
 
-    if ($isChrome150OrNewer && !$isOtherBrowser) {
-        return true;
-    }
+    // if ($isChrome150OrNewer && !$isOtherBrowser) {
+    //     return true;
+    // }
 
     return false;
 }
